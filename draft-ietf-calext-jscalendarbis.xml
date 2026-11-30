@@ -59,7 +59,7 @@
     <keyword>date</keyword>
     <keyword>time</keyword>
     <abstract>
-      <t>This specification defines version "2.0" of JSCalendar, a data model and JSON representation of calendar data that can be used for storage and data exchange in a calendaring and scheduling environment. This document obsoletes RFC 8984, also referred to as version "1.0" in this document. The newly defined version "2.0" aims to improve interoperability with existing iCalendar-based systems. It also aligns its definitions with JSContact, such as the IANA registry policy, validation requirements, and versioning scheme. It reserves the Task object type for future work.</t>
+      <t>This specification defines version "2.0" of JSCalendar, a data model and JSON representation of calendar data that can be used for storage and data exchange in a calendaring and scheduling environment. This document obsoletes RFC 8984, also referred to as version "1.0" in this document. The newly defined version "2.0" aims to improve interoperability with existing iCalendar-based systems. It also aligns its definitions with JSContact, such as its validation requirements and versioning scheme. It reserves the Task object type for future work.</t>
     </abstract>
     <note removeInRFC="true">
       <t>Differences from RFC 8984 are documented in <xref target="differences-from-rfc8984"/>.</t>
@@ -96,7 +96,7 @@
         <name>Relation to obsolete RFC 8984</name>
         <t>This document obsoletes the data model originally defined in <xref target="RFC8984"/>. The goal of this new document is to improve interoperability with systems that also make use of <xref target="RFC5545">iCalendar</xref>. It obsoletes elements which semantically conflict with related iCalendar elements. It reserves elements which require further work by IETF. Further differences from <xref target="RFC8984"/> are documented in <xref target="differences-from-rfc8984"/>.</t>
         <t><xref target="RFC8984"/> also defined the Task object type to represent to-do items. This document reserves the Task object type and its type-specific properties for future work (see <xref target="appendix-reserved-types"/>).</t>
-        <t>This document also aligns general definitions of JSCalendar with <xref target="RFC9553">JSContact</xref>: It defines the same notation for specifying data types (<xref target="data-type-notations"/>), redefines the PatchObject type to allow patching existing array entries (<xref target="type-PatchObject"/>) and provides the same guidance on how to process URIs and internationalized text (<xref target="internationalization"/>). Also, it defines the same validation scheme (<xref target="validating-jscalendar"/>), the same versioning scheme (<xref target="versioning"/>), and the same IANA registry policy and change procedures (<xref target="iana-registry-policy"/>).</t>
+        <t>This document also aligns general definitions of JSCalendar with <xref target="RFC9553">JSContact</xref>: It defines the same notation for specifying data types (<xref target="data-type-notations"/>), redefines the PatchObject type to allow patching existing array entries (<xref target="type-PatchObject"/>) and provides the same guidance on how to process URIs and internationalized text (<xref target="internationalization"/>). Also, it defines the same validation scheme (<xref target="validating-jscalendar"/>), the same versioning scheme (<xref target="versioning"/>), and largely the same IANA registry policy and change procedures (<xref target="iana-registry-policy"/>).</t>
       </section>
       <section anchor="notational-conventions">
         <name>Notational Conventions</name>
@@ -395,7 +395,7 @@ signed-duration = ["+" / "-"] duration
         </section>
         <section anchor="reserved-properties">
           <name>Reserved Properties</name>
-          <t>IANA-registered properties can be reserved (<xref target="iana-registry-policy"/>). A property may be reserved for a protocol or extension that defines the property for its own use, or it may be reserved without any such use, for example to allow a future specification to define it for common use. In the registry, a reserved property has no type, and its type signature is "not applicable". If the property is reserved for a protocol or extension, then its type is defined in the specification of that protocol or extension.</t>
+          <t>IANA-registered properties can be reserved (<xref target="iana-registry-policy"/>). A property may be reserved for a protocol or extension that defines the property for its own use, or it may be reserved without any such use, for example to allow a future specification to define it for common use. In the registry, a reserved property either has a property type, or its property type is "not applicable", such as when a property name is reserved for future use without a definition.</t>
           <t>Implementations <bcp14>MUST NOT</bcp14> set a reserved property, unless they implement a protocol or extension for which the property is reserved and set the property as defined there. All other implementations <bcp14>MUST</bcp14> handle reserved properties in JSCalendar data as <xref target="unknown-properties">unknown properties</xref>. The same applies to reserved object types: an object of a reserved type is handled as an object of unknown type.</t>
           <t>This document itself uses the reserved property "excluded": it <bcp14>MUST</bcp14> be set in a "recurrenceOverrides" patch object to exclude an occurrence, as defined in <xref target="prop-recurrenceOverrides"/>, and it <bcp14>MUST NOT</bcp14> be set anywhere else.</t>
         </section>
@@ -1907,7 +1907,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
               the same name <bcp14>SHOULD</bcp14> only be used when the semantics are analogous.</dd>
             <dt>Property Type:</dt>
             <dd> This is the type of this property, using type signatures, as specified in <xref target="type-signatures" format="default"/>.
-        The property type <bcp14>MUST</bcp14> be registered in the "JSCalendar Types" registry.</dd>
+        The property type is registered in the "JSCalendar Types" registry. For a "reserved" property name, the property type can also be "not applicable" (see <xref target="reserved-properties"/>).</dd>
             <dt>Property Context:</dt>
             <dd>This is a comma-separated list of JSCalendar object types this property is allowed on.</dd>
             <dt>Reference or Description:</dt>
@@ -2203,7 +2203,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
           </section>
           <section>
             <name>Reserved Properties</name>
-            <t>IANA will change the Intended Usage from "common" to "reserved" and the Property Type to "not applicable" for the following entries in the JSCalendar Properties Registry. For each entry, the Property Name and its other changed fields are listed.</t>
+            <t>IANA will change the Intended Usage from "common" to "reserved" for the following entries in the JSCalendar Properties Registry. For each entry, the Property Name and its changed fields are listed.</t>
             <dl spacing="compact">
               <dt>Property Name</dt>
               <dd>due</dd>
@@ -3321,7 +3321,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
               <dt>Property Name</dt>
               <dd>description</dd>
               <dt>Property Type</dt>
-              <dd>not applicable</dd>
+              <dd>String</dd>
               <dt>Property Context</dt>
               <dd>Location, VirtualLocation</dd>
               <dt>Reference/Description</dt>
