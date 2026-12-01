@@ -3944,6 +3944,22 @@ jsversion = 1*DIGIT "." 1*DIGIT
           <t>IANA will update the following entries. For each entry, the Property Name and its changed fields are listed. Unchanged fields are omitted.</t>
           <dl spacing="compact">
             <dt>Property Name</dt>
+            <dd>freeBusyStatus</dd>
+            <dt>Context</dt>
+            <dd>Event</dd>
+            <dt>Reference</dt>
+            <dd>RFC XXXX</dd>
+          </dl>
+          <dl spacing="compact">
+            <dt>Property Name</dt>
+            <dd>privacy</dd>
+            <dt>Context</dt>
+            <dd>Event</dd>
+            <dt>Reference</dt>
+            <dd>RFC XXXX</dd>
+          </dl>
+          <dl spacing="compact">
+            <dt>Property Name</dt>
             <dd>relativeTo</dd>
             <dt>Context</dt>
             <dd>OffsetTrigger</dd>
@@ -4002,6 +4018,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
         </section>
         <section anchor="iana-enum-value-freeBusyStatus-changes">
           <name>Changes to the "JSCalendar Enum Values for freeBusyStatus (Context: Event, Task)" Registry</name>
+          <t>IANA will rename the sub-registry to "JSCalendar Enum Values for freeBusyStatus (Context: Event)".</t>
           <t>For every existing entry, IANA will set the following fields. Unchanged fields are omitted.</t>
           <dl spacing="compact">
             <dt>Reference</dt>
@@ -4050,6 +4067,7 @@ jsversion = 1*DIGIT "." 1*DIGIT
         </section>
         <section anchor="iana-enum-value-privacy-changes">
           <name>Changes to the "JSCalendar Enum Values for privacy (Context: Event, Task)" Registry</name>
+          <t>IANA will rename the sub-registry to "JSCalendar Enum Values for privacy (Context: Event)".</t>
           <t>For every existing entry, IANA will set the following fields. Unchanged fields are omitted.</t>
           <dl spacing="compact">
             <dt>Reference</dt>
