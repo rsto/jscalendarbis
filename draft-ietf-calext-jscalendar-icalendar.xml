@@ -4851,7 +4851,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>components</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>*[][]</dd>
           <dt>Property Context</dt>
           <dd>ICalComponent</dd>
           <dt>Reference/Description</dt>
@@ -4871,7 +4871,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>convertedProperties</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>String[ICalProperty]</dd>
           <dt>Property Context</dt>
           <dd>ICalComponent</dd>
           <dt>Reference/Description</dt>
@@ -4891,7 +4891,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>iCalendar</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>ICalComponent</dd>
           <dt>Property Context</dt>
           <dd>Event, Group, Location, Participant</dd>
           <dt>Reference/Description</dt>
@@ -4911,7 +4911,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>iCalendar</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>ICalComponent</dd>
           <dt>Property Context</dt>
           <dd>Alert</dd>
           <dt>Reference/Description</dt>
@@ -4931,7 +4931,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>name</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>String</dd>
           <dt>Property Context</dt>
           <dd>ICalComponent, ICalProperty</dd>
           <dt>Reference/Description</dt>
@@ -4951,7 +4951,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>parameters</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>String[String|String[]]</dd>
           <dt>Property Context</dt>
           <dd>ICalProperty</dd>
           <dt>Reference/Description</dt>
@@ -4971,7 +4971,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>properties</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>*[][]</dd>
           <dt>Property Context</dt>
           <dd>ICalComponent</dd>
           <dt>Reference/Description</dt>
@@ -4991,7 +4991,7 @@ END:X-BAZ
           <dt>Property Name</dt>
           <dd>valueType</dd>
           <dt>Property Type</dt>
-          <dd>not applicable</dd>
+          <dd>String</dd>
           <dt>Property Context</dt>
           <dd>ICalProperty</dd>
           <dt>Reference/Description</dt>
